@@ -1,0 +1,356 @@
+/* DMD 82 - site vitrine, charte « page dmd82.fr »
+   Sable : fond de page, sous-titres, encadrés. Marine : menu, bandeaux, rubrique OTIAD.
+   Or (--or) : filets et traits des schémas, jamais de texte sur fond clair.
+   Or clair (--or-clair) : textes secondaires sur marine.
+   Images : d'abord le logo officiel quand il existe (logo-*.webp), les visuels de la DMD 82 pour les
+   quatre verbes (verbe-*.svg) ; à défaut, une silhouette blanche sur marine dans le même style (sil-*.svg). */
+
+@font-face { font-family: "Libre Baskerville"; src: url("fonts/libre-baskerville-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Source Sans 3"; src: url("fonts/source-sans-3-latin-wght-normal.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("fonts/ibm-plex-mono-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+
+:root {
+  --marine: #1a2744;
+  --or: #b8932a;
+  --or-clair: #dfce9f;
+  --sable: #f2ecd9;
+  --texte: #1a1e2e;
+  --second: #4a5068;
+  --filet: #e0ddd7;
+  --sur-marine: #dadce1;
+  --titres: "Libre Baskerville", Georgia, serif;
+  --courant: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+  --fixe: "IBM Plex Mono", monospace;
+  --marge: 40px;
+}
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 82px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--sable); color: var(--texte); font: 17px/1.5 var(--courant); }
+h1, h2, h3 { margin: 0; font-family: var(--titres); font-weight: 700; line-height: 1.25; color: var(--marine); text-wrap: balance; }
+p { margin: .5em 0; max-width: 72ch; }
+ul, ol, figure { margin: 0; padding: 0; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--marine); text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--or); outline-offset: 2px; }
+.w { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+.evitement { position: absolute; left: -999rem; padding: 12px 20px; background: #fff; }
+.evitement:focus { left: 16px; top: 16px; z-index: 3; }
+
+/* entête : filet sable et or, nom, emblème */
+.hd { background: #fff; border-top: 8px solid var(--sable); }
+.hd::before { content: ""; display: block; height: 1px; background: var(--or); }
+.hd .w { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 20px 48px; align-items: center; padding-block: 34px 36px; }
+.hd h1 { font-size: clamp(30px, 4.5vw, 46px); line-height: 1.2; }
+.hd p { margin: 16px 0 0; font-size: 19px; }
+.hd img { width: 100%; max-width: 420px; justify-self: end; }
+
+/* menu, fixe en haut au défilement */
+.barre { position: sticky; top: 0; z-index: 2; background: var(--marine); border-bottom: 3px solid var(--or); }
+.menu { display: flex; justify-content: space-between; gap: 0 14px; scroll-target-group: auto; }
+.menu a { padding: 14px 0 11px; border-bottom: 3px solid transparent; font-weight: 600; line-height: 1.4; color: #fff; text-decoration: none; }
+.menu a:hover { border-color: var(--sur-marine); }
+.menu a:target-current { border-color: var(--or-clair); color: var(--or-clair); }
+
+/* écu de l'emblème, rubrique Contact */
+.ecu { flex: none; width: 60px; height: auto; }
+
+/* quatre missions : quatre bannières */
+.missions { padding: 44px 0 0; }
+.missions h2 { font-size: clamp(25px, 3.2vw, 32px); text-align: center; }
+.bannieres { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: 24px; }
+.bannieres article { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--or); }
+.chef { display: grid; justify-items: center; gap: 16px; padding: 24px 12px 18px; background: var(--marine); border-bottom: 3px solid var(--or); }
+.chef img { width: 150px; height: 132px; object-fit: contain; }
+.chef h3 { font-size: 25px; color: #fff; }
+.texte { flex: 1; padding: 18px 18px 20px; font-size: 16px; line-height: 1.45; }
+.texte p { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.35; color: var(--marine); }
+.texte ul { list-style: none; margin-top: 12px; }
+.texte li { padding: 9px 0; border-top: 1px solid var(--filet); }
+.texte li:last-child { padding-bottom: 0; }
+
+/* une feuille par rubrique */
+.feuilles { width: 100%; max-width: 1080px; margin: 0 auto; padding: 56px 24px 64px; display: grid; gap: 56px; }
+.feuille { background: #fff; border: 1px solid var(--or); }
+.bandeau { display: flex; align-items: center; gap: 24px; min-height: 92px; padding: 10px var(--marge); background: var(--marine); border-bottom: 3px solid var(--or); }
+.bandeau .ecu { width: 96px; margin: -20px 0 -26px; }
+.bandeau .sil { flex: none; align-self: end; width: auto; height: 84px; margin: -2px 0 -10px; }
+.bandeau .insigne { flex: none; width: 112px; height: auto; margin: -20px -8px -26px; }
+.bandeau .plaque { flex: none; width: 186px; height: auto; margin: -20px 0 -26px; padding: 8px 10px; background: #fff; border: 2px solid var(--or); }
+.bandeau h2 { font-size: clamp(23px, 3vw, 30px); color: #fff; }
+.bandeau p { margin: 2px 0 0; font-size: 18px; line-height: 1.3; color: var(--or-clair); }
+.corps { padding: 34px var(--marge) 34px; }
+.corps > :first-child { margin-top: 0; }
+.corps > :last-child { margin-bottom: 0; }
+.chapo { font-size: 20px; line-height: 1.45; }
+.corps h3 { margin: 34px calc(-1 * var(--marge)) 18px; padding: 11px var(--marge); background: var(--sable); border-block: 1px solid var(--or-clair); font-size: 21px; }
+
+/* liens officiels, au pied de chaque feuille */
+.pied-feuille { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 4px 24px; padding: 18px var(--marge) 20px; border-top: 1px solid var(--or); }
+.pied-feuille > b { padding-top: 5px; color: var(--second); }
+.officiels { list-style: none; }
+.officiels li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 24px; padding: 5px 0; }
+.officiels a { font-weight: 600; }
+.officiels span { font: 600 13px/1.6 var(--fixe); color: var(--second); }
+
+/* logos officiels : hauteurs réglées une à une pour un même poids à l'oeil */
+.logos { display: flex; align-items: center; gap: 16px; height: 84px; }
+.lg { flex: 0 1 auto; width: auto; height: 60px; object-fit: contain; object-position: left; }
+.logos .lg-prefet { height: 74px; }
+.logos .lg-gendarmerie { height: 70px; }
+.logos .lg-police { height: 24px; }
+.logos .lg-sdis82 { height: 50px; }
+.logos .lg-departement { height: 82px; }
+.logos .lg-occitanie { height: 64px; }
+.logos .lg-trinome { height: 84px; }
+.logos .lg-promiles, .logos .lg-garde-nationale { height: 80px; }
+.logos .lg-onacvg { height: 58px; }
+.haut .logos { height: 92px; margin-bottom: 10px; }
+.haut .lg-academie { height: 72px; }
+.haut .lg-armees { height: 80px; }
+.haut .lg-ihedn { height: 92px; }
+.haut .lg-agriculture { height: 78px; }
+.avec-logo { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 28px; align-items: center; }
+.avec-logo .lg { width: 100%; height: auto; max-height: 112px; object-fit: contain; }
+.avec-logo p { margin: 0; }
+
+/* schémas */
+.corps b { display: block; line-height: 1.3; color: var(--marine); }
+.etoile, .pas, .arbre, .relais, .reperes { margin-top: 24px; font-size: 16px; line-height: 1.4; list-style: none; }
+.corps :is(.etoile, .br) { list-style: none; }
+.etoile ul { list-style: none; }
+.bo { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; padding: 14px; background: var(--sable); text-align: center; }
+.bo .ecu { margin-bottom: 9px; }
+.bo b { font-size: 17px; }
+
+/* partenaires autour de la DMD */
+.etoile { display: grid; grid-template-columns: minmax(0, 1fr) 270px minmax(0, 1fr); }
+.etoile ul { display: grid; grid-auto-rows: 1fr; gap: 14px; }
+.etoile li { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 14px 16px; border: 1px solid var(--or); }
+.etoile b { font-size: 18px; }
+.centre { position: relative; display: grid; align-content: center; justify-items: center; padding: 0 44px; text-align: center; }
+.centre img { width: 190px; margin-bottom: 8px; }
+.etoile li::after { content: ""; position: absolute; top: calc(50% - 1px); width: 23px; height: 2px; background: var(--or); }
+.etoile ul:first-child li::after { left: 100%; }
+.etoile ul:last-child li::after { right: 100%; }
+.centre::before, .centre::after { content: ""; position: absolute; top: calc((100% - 28px) / 6 - 1px); bottom: calc((100% - 28px) / 6 - 1px); width: 2px; background: var(--or); }
+.centre::before { left: 22px; }
+.centre::after { right: 22px; }
+
+/* étapes numérotées */
+.pas { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 0 22px; counter-reset: pas; }
+.n5 { --n: 5; }
+.pas li { position: relative; counter-increment: pas; }
+.pas li::before { content: counter(pas); display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 12px; background: var(--marine); border: 3px solid var(--or); border-radius: 50%; font: 700 21px/1 var(--titres); color: #fff; }
+.pas li:not(:last-child)::after { content: ""; position: absolute; top: 25px; left: 52px; right: -22px; height: 2px; background: var(--or); }
+.pas b { font-size: 18px; }
+
+/* arbre : partenaires, trinôme, actions */
+.br { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 -7px; }
+.br.trois { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.br li { position: relative; padding: 0 7px; }
+.haut li { padding-bottom: 36px; }
+.bas li { padding-top: 36px; }
+.br li::before { content: ""; position: absolute; left: 0; right: 0; height: 2px; background: var(--or); }
+.br li::after { content: ""; position: absolute; left: calc(50% - 1px); width: 2px; height: 20px; background: var(--or); }
+.br li:first-child::before { left: calc(50% - 1px); }
+.br li:last-child::before { right: calc(50% - 1px); }
+.haut li::before, .haut li::after { bottom: 16px; }
+.bas li::before, .bas li::after { top: 16px; }
+.haut .bo { justify-content: start; background: #fff; border: 1px solid var(--or); }
+.associe .bo { border-style: dashed; }
+.bas .bo { background: var(--marine); color: var(--sur-marine); }
+.bas .bo :is(b, a) { color: #fff; }
+.tronc { position: relative; padding: 18px 0; }
+.tronc img { width: 320px; margin: 0 auto; padding: 14px 16px; background: #fff; border: 2px solid var(--or); }
+.tronc::before, .tronc::after { content: ""; position: absolute; left: calc(50% - 1px); width: 2px; height: 34px; background: var(--or); }
+.tronc::before { top: -16px; }
+.tronc::after { bottom: -16px; }
+
+/* repères : quatre colonnes de texte */
+.reperes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.reperes li { padding: 13px 16px 15px; background: var(--sable); }
+.reperes b { margin-bottom: 2px; font-size: 18px; }
+
+/* le correspondant défense, relais entre la DMD et les habitants : trois petites bannières */
+.relais { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 56px; }
+.mini { position: relative; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--or); text-align: center; }
+.mini-tete { display: flex; align-items: end; justify-content: center; height: 116px; background: var(--marine); border-bottom: 3px solid var(--or); }
+.mini-tete .sil { width: auto; height: 98px; }
+.mini-tete img:not(.sil) { width: auto; height: 88px; margin-bottom: 13px; filter: drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff); }
+.mini p { margin: 0; padding: 12px 12px 14px; }
+.mini b { font-size: 18px; }
+.mini:not(:first-child)::before { content: ""; position: absolute; right: calc(100% + 1px); top: 58px; width: 56px; height: 2px; background: var(--or); }
+.titre-court { display: none; }
+.titre-court + .arbre { position: relative; margin-top: 0; }
+.trois .bo { background: var(--sable); color: var(--texte); }
+.trois .bo b { color: var(--marine); }
+.titre-court + .arbre::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; width: 2px; height: 18px; background: var(--or); }
+
+/* deux réserves */
+.deux { width: 100%; margin-top: 22px; border-collapse: collapse; }
+.deux th, .deux td { padding: 12px 18px; border-bottom: 1px solid var(--or-clair); text-align: left; vertical-align: top; }
+.deux thead > tr > * { background: var(--marine); border: 0; font: 700 18px/1.3 var(--titres); color: #fff; }
+.deux tbody th { width: 160px; background: var(--sable); font-weight: 600; color: var(--marine); }
+
+/* feuille marine : la chaîne OTIAD */
+.marine { background: var(--marine); color: var(--sur-marine); }
+.marine :is(b, a) { color: #fff; }
+.marine .corps h3 { background: none; border-color: var(--or); border-bottom: 0; padding-top: 24px; margin-bottom: 6px; color: var(--or-clair); }
+.marine .officiels span, .marine .pied-feuille > b { color: var(--sur-marine); }
+.tete { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 24px 48px; align-items: center; }
+.carte-image { position: relative; }
+.carte-image img { width: 100%; }
+.lieu { position: absolute; font-size: 15px; line-height: 1.25; white-space: nowrap; }
+.lieu.montauban { left: 20.6%; top: 3.5%; }
+.lieu.marseille { left: 56.6%; top: 79.1%; transform: translateX(-50%); text-align: center; }
+.carte figcaption { margin-top: 10px; font-size: 15px; }
+.chaine { margin: 34px 0 40px; }
+.rang { display: grid; grid-template-columns: 116px 1fr 100px 1fr; }
+.rang > :last-child { grid-column: 4; }
+.rang + .rang { margin-top: 34px; }
+.titres + .rang { margin-top: 10px; }
+.titres { font-weight: 600; color: var(--or-clair); }
+.niveau { align-self: center; }
+.rang:not(.titres) .niveau { font-weight: 700; color: #fff; }
+.poste { position: relative; padding: 14px 18px 16px; border: 1px solid var(--sur-marine); }
+.poste b { margin-bottom: 3px; font-size: 18px; }
+.poste.dmd { background: var(--or-clair); border-color: var(--or-clair); color: var(--marine); }
+.poste.dmd b { color: var(--marine); }
+.rang:not(.titres) + .rang .poste > b::before { content: ""; position: absolute; left: 50%; bottom: calc(100% + 1px); width: 2px; height: 34px; background: var(--sur-marine); }
+.militaire::before { content: "conseille"; position: absolute; right: calc(100% + 1px); bottom: 50%; width: 100px; padding-bottom: 3px; border-bottom: 2px solid var(--sur-marine); line-height: 1.2; text-align: center; color: var(--sur-marine); }
+.militaire::after { content: ""; position: absolute; right: calc(100% + 90px); bottom: calc(50% + 1px); border: 6px solid transparent; border-right: 10px solid var(--sur-marine); border-left: 0; transform: translateY(50%); }
+
+/* contact */
+.ct { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 22px 56px; }
+.ct b { margin-bottom: 4px; font-size: 18px; }
+.corps .ct h3 { margin: 0 0 6px; padding: 0; background: none; border: 0; font: 700 18px/1.3 var(--courant); }
+.ct address { margin-bottom: 14px; font-size: 18px; font-style: normal; }
+.bouton { display: inline-block; margin-top: 8px; padding: 11px 20px; background: var(--marine); color: #fff; font-weight: 600; text-decoration: none; }
+.bouton:hover { text-decoration: underline; }
+
+/* pied */
+footer { margin-top: auto; padding: 18px 22px; background: var(--marine); border-top: 3px solid var(--or); color: var(--sur-marine); text-align: center; font-size: 16px; }
+footer p { max-width: none; margin: 0; }
+footer a { color: var(--sur-marine); }
+
+/* mentions légales, page introuvable */
+.page .hd img { max-width: 260px; }
+.page .feuilles { padding-block: 40px 56px; }
+.page h2 { margin-top: 30px; font-size: 21px; }
+
+@media (max-width: 1000px) {
+  :root { --marge: 32px; }
+  .menu span { display: none; }
+  .bannieres { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .chef { grid-template-columns: auto minmax(0, 1fr); justify-items: start; align-items: center; gap: 22px; padding: 18px 22px; }
+  .chef img { width: 118px; height: 100px; }
+  .chef h3 { font-size: 27px; }
+  .etoile { grid-template-columns: minmax(0, 1fr) 200px minmax(0, 1fr); }
+  .centre { padding: 0 30px; }
+  .etoile .logos { gap: 9px; height: 74px; }
+  .etoile .lg-prefet { height: 66px; }
+  .etoile .lg-gendarmerie { height: 50px; }
+  .etoile .lg-police { height: 18px; }
+  .etoile .lg-sdis82 { height: 38px; }
+  .etoile :is(.lg-departement, .lg-trinome, .lg-promiles, .lg-garde-nationale) { height: 74px; }
+  .etoile .lg-onacvg { height: 52px; }
+  .haut .logos .lg { max-width: 100%; height: auto; max-height: 86px; }
+  .haut .logos { width: 100%; justify-content: center; }
+  .reperes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 720px) {
+  :root { --marge: 20px; }
+  .w { padding: 0 20px; }
+  .menu { display: grid; grid-template-columns: repeat(4, auto); gap: 0 10px; }
+  .menu a { padding: 9px 0 5px; font-size: clamp(13px, 4.1vw, 16px); }
+  .page .menu { display: block; }
+  .page .menu a { display: inline-block; }
+  html { scroll-padding-top: 100px; }
+  .hd .w, .tete, .ct { grid-template-columns: minmax(0, 1fr); }
+  .hd .w { padding-block: 24px 26px; }
+  .hd img { order: -1; justify-self: start; max-width: 270px; }
+  .page .hd img { max-width: 180px; }
+  .hd p { font-size: 18px; }
+  .missions { padding-top: 32px; }
+  .feuilles { padding: 40px 10px; gap: 40px; }
+  .bandeau { min-height: 80px; gap: 16px; }
+  .bandeau .ecu { width: 78px; }
+  .bandeau .sil { height: 66px; }
+  .bandeau .insigne { width: 86px; margin-inline: -4px; }
+  .bandeau .plaque { width: 122px; padding: 6px; }
+  .bandeau h2 { font-size: clamp(20px, 5.9vw, 24px); }
+  .bandeau p { font-size: 16px; }
+  .corps { padding-block: 26px; }
+  .chapo { font-size: 18px; }
+  .corps h3 { margin-top: 28px; font-size: 19px; }
+  .pied-feuille { grid-template-columns: minmax(0, 1fr); }
+  .avec-logo { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .avec-logo .lg { width: auto; height: 92px; }
+
+  .rang { grid-template-columns: 1fr 28px 1fr; }
+  .rang > :last-child { grid-column: 3; }
+  .rang .niveau { grid-column: 1 / -1; margin-bottom: 8px; }
+  .titres .niveau { position: absolute; left: -999rem; }
+  .rang:not(.titres) + .rang { margin-top: 26px; }
+  .poste { padding: 11px 11px 13px; font-size: 16px; line-height: 1.38; }
+  .poste b { font-size: 17px; }
+  .militaire::before { content: ""; width: 28px; padding: 0; }
+  .militaire::after { right: calc(100% + 18px); }
+  .rang:not(.titres) + .rang .poste > b::before { display: none; }
+  .lieu { font-size: 14px; }
+
+  /* les schémas passent à la verticale */
+  .pas { grid-template-columns: minmax(0, 1fr); }
+  .pas li { min-height: 46px; padding: 0 0 18px 62px; }
+  .pas li:last-child { padding-bottom: 0; }
+  .pas li::before { position: absolute; left: 0; top: 0; width: 46px; height: 46px; font-size: 19px; }
+  .pas li:not(:last-child)::after { top: 46px; bottom: 0; left: 22px; right: auto; width: 2px; height: auto; }
+  .br, .br.trois { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; }
+  .br.trois { grid-template-columns: minmax(0, 1fr); }
+  .br li { padding: 0; }
+  .br li::before, .br li::after { display: none; }
+  .bo { padding: 13px 10px; }
+  .tronc { padding: 26px 0; }
+  .tronc::before { top: 0; height: 26px; }
+  .tronc::after { bottom: 0; height: 26px; }
+  .tronc img { width: 270px; }
+  .relais { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .mini:not(:first-child)::before { right: auto; left: calc(50% - 1px); top: auto; bottom: calc(100% + 1px); width: 2px; height: 24px; }
+  .corps .titre-court { display: block; margin: 20px 0 10px; font-weight: 700; color: var(--marine); }
+  .titre-court + .arbre::before { display: none; }
+  .etoile { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .etoile .lg-gendarmerie { height: 62px; }
+  .etoile .lg-police { height: 22px; }
+  .etoile .lg-sdis82 { height: 44px; }
+  .etoile ul { gap: 12px; }
+  .centre { order: -1; padding: 0 0 6px; }
+  .centre::before, .centre::after, .etoile li::after { display: none; }
+
+  .deux, .deux thead, .deux tbody { display: block; }
+  .deux tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .deux td:empty { display: none; }
+  .deux th, .deux td { padding: 9px 12px; font-size: 16px; }
+  .deux tbody th { grid-column: 1 / -1; width: auto; padding-block: 5px; border: 0; }
+}
+
+@media (max-width: 400px) {
+  .deux thead th { padding-inline: 9px; font-size: 15px; }
+  .poste b { font-size: 16px; hyphens: auto; }
+}
+
+@media (max-width: 680px) {
+  .bannieres, .reperes { grid-template-columns: minmax(0, 1fr); }
+  .bannieres { gap: 16px; }
+  .chef img { width: 104px; height: 88px; }
+}
+
+@media print {
+  .barre, .evitement { display: none; }
+  .bandeau, .chef, .marine, .bas .bo { background: none; }
+  .bandeau :is(h2, p), .chef h3, .marine, .marine :is(b, a, h3, span), .bas .bo, .bas .bo b, .titres { color: #000 !important; }
+}
